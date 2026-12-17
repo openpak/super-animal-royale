@@ -12,9 +12,11 @@ Sources:
 ## Middleware: PlayFab only
 
 - PlayFab C# SDK `UnitySDK-2.84.200402` (`X-PlayFabSDK` header), hosts
-  `*.playfabapi.com` / `*.playfabsandbox.com` (suffixes only — the TitleId is
-  unresolved; it lives in the compressed `PlayFabSharedSettings` asset inside
-  `data.unity3d`).
+  `d36d.playfabapi.com` (`TitleId = D36D`, empty `VerticalName` and
+  `ProductionEnvironmentUrl`, recovered from `PlayFabSharedSettings` inside
+  `data.unity3d` on Switch update `v1703936`). Client login, entity token
+  exchange, and the opt-in Rewards shop adapter are served directly by the
+  shared `playfab` service (`playfabd` >= v0.5.0).
 - Login: `LoginWithNintendoSwitchDeviceId` and
   `LoginWithNintendoServiceAccount`/`LinkNintendoServiceAccount`, fed by
   `nn::account::EnsureNetworkServiceAccountAvailable` +
@@ -57,9 +59,9 @@ Sources:
 
 ## Unresolved (from recon)
 
-1. PlayFab TitleId + vertical/region defaults (needs Unity asset extraction).
-2. Gameplay traffic shape: Party network UDP vs Multiplayer-Servers dedicated
+1. Gameplay traffic shape: Party network UDP vs Multiplayer-Servers dedicated
    process, ports/protocols (needs IL2CPP dump + capture).
-3. Lidgren confirm-dead via IL2CPP method refs.
-4. `UNetUpdate` owner + `ldn:u` requester (minor).
-5. No photon/PlayFab registry or SERVER entry for this title yet (needs TitleId).
+2. Lidgren confirm-dead via IL2CPP method refs.
+3. `UNetUpdate` owner + `ldn:u` requester (minor).
+4. Dedicated matchmaker / `SERVER` entry and `nx-baas` host forwarding for
+   `d36d.playfabapi.com` (shared `playfabd` already serves `D36D`).

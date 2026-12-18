@@ -37,6 +37,7 @@ go run ./cmd/super-animal-royaled
 
 - [Protocol](docs/protocol.md)
 - [Ports](docs/ports.md)
+- [Rewards catalog generator](tools/gen_rewards.py) (reads a local Switch `data.unity3d` to emit a Rewards import JSON and optional 320x320 PNG previews)
 
 ## Licence
 
